@@ -1,0 +1,270 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Template</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2mm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            width: 210mm; /* A4 width */
+            height: 297mm; /* A4 height */
+            display: flex;
+            flex-direction: column;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.4; /* Standard line height */
+        }
+        .container {
+            width: 100%;
+            padding: 10mm; /* Adjust as needed to fit content within 2mm page margin */
+            box-sizing: border-box;
+            flex-grow: 1; /* Allows container to take available space */
+            display: flex;
+            flex-direction: column;
+        }
+        /* General styling for text placeholders - REMOVED FOR FINAL OUTPUT */
+        /* .placeholder-text {
+            color: transparent;
+            background-color: #e0e0e0;
+            border-radius: 2px;
+            display: inline-block;
+            min-width: 50px;
+            height: 1em;
+            vertical-align: middle;
+            line-height: 1em;
+            overflow: hidden;
+        }
+        .placeholder-text-block {
+            display: block;
+            min-height: 1em;
+            margin-bottom: 0.2em;
+            background-color: #e0e0e0;
+            border-radius: 2px;
+            color: transparent;
+        }
+        .placeholder-text-large {
+            min-width: 150px;
+            height: 1.5em;
+        }
+        .placeholder-text-small {
+            min-width: 30px;
+            height: 0.8em;
+        } */
+        /* Specific styling for the invoice elements */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10mm; /* Adjusted margin for fitting */
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            width: 30mm;
+            height: 30mm;
+            margin-right: 5mm;
+            object-fit: contain;
+        }
+        .company-info {
+            flex-grow: 1;
+        }
+        .invoice-details {
+            text-align: right;
+        }
+        .section-title {
+            font-size: 1.1em; /* Slightly smaller for fitting */
+            font-weight: bold;
+            margin-bottom: 3mm; /* Adjusted margin */
+            color: #333;
+        }
+        .address-block {
+            margin-bottom: 8mm; /* Adjusted margin */
+            display: flex;
+            justify-content: space-between;
+        }
+        .address-column {
+            width: 48%; /* Adjust to fit two columns */
+        }
+        .table-container {
+            margin-bottom: 8mm; /* Adjusted margin */
+        }
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5mm;
+        }
+        .invoice-table th, .invoice-table td {
+            border: 1px solid #ddd;
+            padding: 6px 8px; /* Reduced padding for fitting */
+            text-align: left;
+            font-size: 0.85em; /* Slightly smaller font for fitting */
+        }
+        .invoice-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .invoice-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .invoice-table td:last-child, .invoice-table th:last-child {
+            text-align: right;
+        }
+        .total-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 5mm; /* Adjusted margin */
+        }
+        .total-details {
+            width: 40%; /* Adjust width for total section */
+            border-top: 2px solid #333;
+            padding-top: 3mm; /* Adjusted padding */
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2mm; /* Adjusted margin */
+        }
+        .total-label {
+            font-weight: bold;
+        }
+        .total-value {
+            text-align: right;
+        }
+        .grand-total {
+            font-size: 1.1em; /* Slightly smaller */
+            font-weight: bold;
+            color: #007bff; /* Example accent color */
+        }
+        .notes-payment-section {
+            margin-top: 10mm; /* Adjusted margin */
+            display: flex;
+            justify-content: space-between;
+        }
+        .notes-payment-column {
+            width: 48%;
+        }
+        .footer {
+            margin-top: auto; /* Pushes footer to the bottom */
+            text-align: center;
+            padding-top: 5mm; /* Adjusted padding */
+            border-top: 1px solid #eee;
+            font-size: 0.8em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="logo-section">
+                <img src="https://th.bing.com/th/id/R.1a551aa4cba59342dff2decfbaa9c8dd?rik=KQTDhx1ZUAAfjA&riu=http%3a%2f%2fpluspng.com%2fimg-png%2flogo-template-png-logo-templates-1655.png&ehk=9MRokJPqMM6lr6AsMn50qqBGQgGuPYXFuTzMFbKjOa8%3d&risl=&pid=ImgRaw&r=0" alt="Logo" class="logo">
+                <div class="company-info">
+                    <div style="font-size: 1.4em; font-weight: bold; color: #007bff; margin-bottom: 2mm;">Your Company Name</div>
+                    <div style="font-size: 0.85em; margin-bottom: 1mm;">123 Business Rd</div>
+                    <div style="font-size: 0.85em; margin-bottom: 1mm;">Suite 100, City, ST 12345</div>
+                    <div style="font-size: 0.85em;">info@yourcompany.com | (123) 456-7890</div>
+                </div>
+            </div>
+            <div class="invoice-details">
+                <h1 style="color: #007bff; margin-bottom: 5mm; font-size: 1.8em;">INVOICE</h1>
+                <div style="margin-bottom: 3mm; font-size: 0.9em;"><strong>Invoice #:</strong> INV-2018-009</div>
+                <div style="font-size: 0.9em;"><strong>Date:</strong> 03-01-2018</div>
+            </div>
+        </div>
+
+        <!-- Bill To / Ship To Section -->
+        <div class="address-block">
+            <div class="address-column">
+                <div class="section-title">BILL TO</div>
+                <div style="margin-bottom: 1mm;">Devlin Black</div>
+                <div style="margin-bottom: 1mm;">123 Patient St</div>
+                <div style="margin-bottom: 1mm;">Apt 4B</div>
+                <div style="margin-bottom: 1mm;">Anytown, CA 90210</div>
+                <div>devlin.black@example.com</div>
+            </div>
+            <div class="address-column">
+                <div class="section-title">SHIP TO</div>
+                <div style="margin-bottom: 1mm;">Devlin Black</div>
+                <div style="margin-bottom: 1mm;">123 Patient St</div>
+                <div style="margin-bottom: 1mm;">Apt 4B</div>
+                <div style="margin-bottom: 1mm;">Anytown, CA 90210</div>
+                <div>devlin.black@example.com</div>
+            </div>
+        </div>
+
+        <!-- Itemized Services Table -->
+        <div class="table-container">
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">Description</th>
+                        <th style="width: 15%;">Qty</th>
+                        <th style="width: 20%;">Unit Price</th>
+                        <th style="width: 25%;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>N/A</td>
+                        <td>1</td>
+                        <td>$0.00</td>
+                        <td>$0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Total Price Section (Vertical/Column Layout) -->
+        <div class="total-section">
+            <div class="total-details">
+                <div class="total-row">
+                    <div class="total-label">Subtotal:</div>
+                    <div class="total-value">$0.00</div>
+                </div>
+                <div class="total-row">
+                    <div class="total-label">Tax (0%):</div>
+                    <div class="total-value">$0.00</div>
+                </div>
+                <div class="total-row">
+                    <div class="total-label">Discount:</div>
+                    <div class="total-value">$0.00</div>
+                </div>
+                <div class="total-row grand-total" style="margin-top: 5mm;">
+                    <div class="total-label">GRAND TOTAL:</div>
+                    <div class="total-value">$0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes / Payment Info Section -->
+        <div class="notes-payment-section">
+            <div class="notes-payment-column">
+                <div class="section-title">Notes</div>
+                <div style="margin-bottom: 3mm; font-size: 0.9em;">Thank you for your business!</div>
+                <div style="font-size: 0.9em;">Please make payments by the due date.</div>
+            </div>
+            <div class="notes-payment-column">
+                <div class="section-title">Payment Information</div>
+                <div style="margin-bottom: 3mm; font-size: 0.9em;">Bank: ABC Bank, Account: 1234567890</div>
+                <div style="font-size: 0.9em;">SWIFT: ABCDUS33</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Your Company Name | yourcompany.com | Contact: (123) 456-7890
+        </div>
+    </div>
+</body>
+</html>
+```

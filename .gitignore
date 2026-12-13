@@ -1,0 +1,46 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+# Archived notebooks contain embedded outputs and local credentials
+IPYNB/
+
+# Generated invoices, reports, and extracted patient data
+document/
+html/
+json/
+md/
+pdf/
+text/
+invoice.html
+output.pdf
+
+# Editors and macOS
+.DS_Store
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+

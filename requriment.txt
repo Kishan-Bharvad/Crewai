@@ -1,0 +1,6 @@
+crewai
+langchain-google-genai
+python-dotenv
+crewai-tools
+pdfplumber
+neo4j
