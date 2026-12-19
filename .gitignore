@@ -44,3 +44,6 @@ output.pdf
 *.tmp
 *.swp
 
+
+# Local credentials and backups
+.local-backups/
